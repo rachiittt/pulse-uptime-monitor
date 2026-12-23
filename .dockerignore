@@ -1,0 +1,11 @@
+node_modules
+dist
+data
+.env
+*.db
+*.db-*
+.git
+.claude
+coverage
+.dev.vars
+.wrangler

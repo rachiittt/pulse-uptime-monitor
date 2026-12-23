@@ -1,0 +1,37 @@
+# Pulse on Cloudflare Workers (free plan). Deploy with `npm run deploy`.
+# The admin password is a secret, never a var: `npx wrangler secret put ADMIN_PASSWORD`.
+name = "pulse"
+main = "edge/worker.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# The React UI. Static asset requests are free and don't count toward Worker limits.
+[assets]
+directory = "dist/web"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+[[durable_objects.bindings]]
+name = "PULSE"
+class_name = "PulseObject"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["PulseObject"]
+
+# Sized for the free plan's 100,000 rows written per day: each check writes about
+# 8 rows (check + index, monitor, two rollups, alarm, and its eventual pruning).
+[vars]
+NODE_ENV = "production"
+STATUS_PAGE_TITLE = "Pulse Status"
+SOURCE_URL = "https://github.com/rachiittt/pulse-uptime-monitor"
+MIN_INTERVAL_SEC = "60"
+CHECK_BUDGET_PER_DAY = "8640"
+# Workers allow 6 simultaneous outbound connections per invocation.
+CHECK_CONCURRENCY = "6"
+# Raw checks are kept for a week; hourly and daily rollups keep 30/90-day history.
+RETENTION_DAYS = "7"
+
+[observability]
+enabled = true
