@@ -5,7 +5,7 @@ opens an incident, alerts your team on Discord, Slack or any webhook, and shows
 customers a public status page — the job that tools like UptimeRobot and
 Better Stack charge for.
 
-**Live demo:** [pulse.pulse-monitor.workers.dev](https://pulse.pulse-monitor.workers.dev) · [status page](https://pulse.pulse-monitor.workers.dev/status)
+**Live demo:** [pulse.rachiittt.workers.dev](https://pulse.rachiittt.workers.dev) · [status page](https://pulse.rachiittt.workers.dev/status)
 
 The same TypeScript core runs in two places:
 
